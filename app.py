@@ -20,7 +20,8 @@ daten = {"Minute": list(range(minuten + 1)), "Temperatur (°C)": werte}
 st.metric("Temperatur am Ende", f"{werte[-1]:.1f} °C")
 st.line_chart(daten, x="Minute", y="Temperatur (°C)")
 
-# Übung 3: Hier eine optional sichtbare Wertetabelle ergänzen.
+if st.checkbox("Wertetabelle anzeigen"):
+    st.dataframe(daten, hide_index=True)
 
 with st.expander("Wie funktioniert das Modell?"):
     st.latex(r"T(t) = T_U + (T_0 - T_U) e^{-k t}")
